@@ -36,6 +36,79 @@ __global__:
 
 Values defined under Global are accessible across all stacks. _This feature was added for uniformity rather than necessity. Qaz uses a single config file, all values defined under any stack are accessible to all._
 
+## Stacks
+
+Stack Keywords are those keywords defined under each stack.
+
+_Example:_
+
+```yaml
+stacks:
+  vpc:
+    source:
+    profile:
+    depends_on:
+    paramters:
+    policy:
+    cf:
+```
+
+__source__:
+
+Specifies the template source. This can be an _S3_ url, an _http(s)_ or a explicit or relative filepath. Note that multiple stacks can use the same source.
+
+__Example__:
+
+```yaml
+stacks:
+  vpc:
+    # specified source template
+    source: http://mytemplate.json
+    cf:
+      cidr: 10.0.0.0/16
+```
+
+__profile__:
+
+Allows a particular AWS CLI Config profile to be selected for each stack, that is, each stack can be deployed using different credentials, this allows for simultanious cross-account or cross-region deployments.
+
+_Example_:
+
+For this example, here's my aws config:
+
+```toml
+[profile prod]
+aws_secret_access_key = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+aws_access_key_id = xxxxxxxxxxxxxxxxxxxxxx
+region = eu-west-1
+
+[profile lab]
+aws_secret_access_key = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+aws_access_key_id = xxxxxxxxxxxxxxxxxxxxxx
+region = eu-west-1
+```
+
+Credentials for both _prod_ & _lab_ are defined in my aws config file, each are for a different aws account.
+
+```yaml
+stacks:
+  vpcLab:
+    # specifies the lab profile in my AWS config file
+    profile: lab
+    # sp
+    cf:
+      cidr: 10.0.0.0/16
+
+  vpcProd:
+    # specifies the lab profile in my AWS config file
+    profile: prod
+```
+
+The above will deploy both VPC stacks to different accounts based on the credentials in the specified profile.
+
+Read more on AWS Config & Credential files [here](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
+
+
 __parameters__:
 
 Stack parameters to pass when deploying can be listed under this keyword. Read more on AWS Cloudformation Stack Parameters [See Here](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html)
@@ -83,18 +156,4 @@ stacks:
       cidr: 10.10.0.0/16
       subnets:
         - 10.10.10.0/24
-```
-
-__stacks__:
-
-All Cloudformation Stacks are defined under this value, keywords such as __depends_on__, __parameters__ & __cf__ will only work under stacks followed by the stackname.
-
-_Example:_
-```yaml
-stacks:
-  vpc:
-    depends_on:
-    paramters:
-    policy:
-    cf:
 ```
