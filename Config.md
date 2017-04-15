@@ -172,7 +172,7 @@ _Examples_:
 
 Let's say have a config file called `my.cnf`. To deploy a stack(s) using this config to Qaz, i'd run the following command:
 
-```
+```bash
 $ qaz deploy vpc -c path/to/my.cnf
 ```
 
@@ -180,13 +180,14 @@ Note, if no config file is specified, Qaz will look for a file in your current d
 
 To retrieve a stack using S3 or HTTP(s):
 
-```
+```bash
 $ qaz deploy vpc -c s3://my.cnf
- or
+
 $ qaz deploy vpc -c https://myspecial-endpoint.com/my.cnf
 ```
 
 The `-c & --config` flags have the same functionality accross all commands that require configuration to be specified.
 
 --
+
 See [here](https://github.com/daidokoro/qaz/tree/master/examples) for more examples of Qaz config files
