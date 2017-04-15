@@ -23,7 +23,7 @@ stacks:
 
 Note: Config files do not need to be named `config.yml` Qaz will look for this filename by default if no config is specified. When config is named differently, you can specify the config file using the `-c --config` flags.
 
-### Keywords:
+## Keywords:
 
 Qaz utilises special keywords for defining additional functionality.
 
@@ -36,9 +36,9 @@ __global__:
 
 Values defined under Global are accessible across all stacks. _This feature was added for uniformity rather than necessity. Qaz uses a single config file, all values defined under any stack are accessible to all._
 
-## Stacks
+### Stacks
 
-Stack Keywords are those keywords defined under each stack.
+All stacks are defined under the __stacks__ Keywords. Further to this, there are a keywords used to specify additional functionality for each stack
 
 _Example:_
 
@@ -57,7 +57,7 @@ __source__:
 
 Specifies the template source. This can be an _S3_ url, an _http(s)_ or a explicit or relative filepath. Note that multiple stacks can use the same source.
 
-__Example__:
+_Example_:
 
 ```yaml
 stacks:
@@ -76,19 +76,19 @@ _Example_:
 
 For this example, here's my aws config:
 
-```toml
+```yaml
 [profile prod]
-aws_secret_access_key = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-aws_access_key_id = xxxxxxxxxxxxxxxxxxxxxx
+aws_secret_access_key =oxoxoxoxoxoxoxoxoxoxoxooxoxo
+aws_access_key_id = oxoxoxoxoxoxoxoxoxo
 region = eu-west-1
 
 [profile lab]
-aws_secret_access_key = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-aws_access_key_id = xxxxxxxxxxxxxxxxxxxxxx
+aws_secret_access_key = oxoxoxoxoxoxoxoxoxoxoxooxoxo
+aws_access_key_id = oxoxoxoxoxoxoxoxoxo
 region = eu-west-1
 ```
 
-Credentials for both _prod_ & _lab_ are defined in my aws config file, each are for a different aws account.
+Credentials for both _prod_ & _lab_ are defined in my aws config file, each are for a different aws accounts.
 
 ```yaml
 stacks:
@@ -157,3 +157,7 @@ stacks:
       subnets:
         - 10.10.10.0/24
 ```
+
+--
+
+See [here](https://github.com/daidokoro/qaz/tree/master/examples) for more examples of Qaz config files
