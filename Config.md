@@ -27,14 +27,19 @@ Note: Config files do not need to be named `config.yml` Qaz will look for this f
 
 Qaz utilises special keywords for defining additional functionality.
 
+--
+
 __region__:
 
 Defines the Region to deploy stacks
 
+--
 
 __global__:
 
 Values defined under Global are accessible across all stacks. _This feature was added for uniformity rather than necessity. Qaz uses a single config file, all values defined under any stack are accessible to all._
+
+--
 
 ### Stacks
 
@@ -53,6 +58,8 @@ stacks:
     cf:
 ```
 
+--
+
 __source__:
 
 Specifies the template source. This can be an _S3_ url, an _http(s)_ or a explicit or relative filepath. Note that multiple stacks can use the same source.
@@ -68,6 +75,8 @@ stacks:
       cidr: 10.0.0.0/16
 ```
 
+--
+
 __profile__:
 
 Allows a particular AWS CLI Config profile to be selected for each stack, that is, each stack can be deployed using different credentials, this allows for simultanious cross-account or cross-region deployments.
@@ -76,16 +85,16 @@ _Example_:
 
 For this example, here's my aws config:
 
-```yaml
+```toml
 [profile prod]
-aws_secret_access_key =oxoxoxoxoxoxoxoxoxoxoxooxoxo
-aws_access_key_id = oxoxoxoxoxoxoxoxoxo
-region = eu-west-1
+aws_secret_access_key = "oxoxoxoxoxoxoxoxoxoxoxooxoxo"
+aws_access_key_id = "oxoxoxoxoxoxoxoxoxo"
+region = "eu-west-1"
 
 [profile lab]
-aws_secret_access_key = oxoxoxoxoxoxoxoxoxoxoxooxoxo
-aws_access_key_id = oxoxoxoxoxoxoxoxoxo
-region = eu-west-1
+aws_secret_access_key = "oxoxoxoxoxoxoxoxoxoxoxooxoxo"
+aws_access_key_id = "oxoxoxoxoxoxoxoxoxo"
+region = "eu-west-1"
 ```
 
 Credentials for both _prod_ & _lab_ are defined in my aws config file, each are for a different aws accounts.
@@ -106,8 +115,12 @@ stacks:
 
 The above will deploy both VPC stacks to different accounts based on the credentials in the specified profile.
 
+Credentials can also be for same account but specify different regions, in this way, Qaz is also able to deploy cross-region. To accomplish this, simply leave the __region__ keyword blank, Qaz will deploy the stack using the region specified in the profile. _Note, that one or the other must be specified, profile or region keyword_.
+
 Read more on AWS Config & Credential files [here](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
 
+
+--
 
 __parameters__:
 
@@ -119,6 +132,8 @@ stackname:
   parameters:
     - password: password123
 ```
+
+--
 
 __depends_on__:
 
@@ -132,6 +147,8 @@ elb-stack:
     - securitygroup-stack
 ```
 
+--
+
 __policy__:
 
 The _policy_ keyword is used to set the stack update policy when deploying a stack. If this value is empty or not set, then the stack is created without an update policy.
@@ -143,6 +160,8 @@ stacks:
     # stack policy - url or raw json can be specified here
     policy: https://s3-eu-west-1.amazonaws.com/daidokoro-dev/policies/stack.json
 ```
+
+--
 
 __cf__:
 
