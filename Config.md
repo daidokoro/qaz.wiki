@@ -181,7 +181,7 @@ stacks:
 
 ## Passing Config via CLI
 
-Qaz uses the `-c or --config` flags to specify config. Any or the following can be used to specify config:
+Qaz uses the `-c or --config` flags to specify config. Any of the following can be used to specify config:
 
 - http(s) endpoint
 - s3 endpoint
@@ -195,7 +195,7 @@ Let's say have a config file called `my.cnf`. To deploy a stack(s) using this co
 $ qaz deploy vpc -c path/to/my.cnf
 ```
 
-Note, if no config file is specified, Qaz will look for a file in your current directory name `config.yml`
+Note, if no config file is specified, Qaz will first check the environment variable __QAZ_CONFIG__, if this is undefined, then qaz will default to `config.yml` in the current working directory.
 
 To retrieve a stack using S3 or HTTP(s):
 
