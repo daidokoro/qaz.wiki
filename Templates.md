@@ -110,7 +110,7 @@ Resources:
       CidrBlock: 10.10.0.0/16
 
 $ ## now for twoVPC
-$ qaz-test qaz generate -t twoVPC::template.yml
+$ qaz generate -t twoVPC::template.yml
 
 Resources:
   twoVPC:
