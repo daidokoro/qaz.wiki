@@ -58,7 +58,7 @@ The template values wrapped by {{  }} where swapped for their respective values 
 
 ### If-Statements
 
-Sometimes it may become necessary to add specific content to a template based on a particular config value. In this example we'll demonstrate and if-statement in Go Template logic by using the same template for to generate dynamic content for 2 different stacks.
+Sometimes it may become necessary to add specific content to a template based on a particular config value. In this example we'll demonstrate an if-statement in Go Template logic by using the same template to generate dynamic content for 2 different stacks.
 
 _config.yml_
 
