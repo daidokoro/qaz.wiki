@@ -62,17 +62,35 @@ stacks:
 
 __source__:
 
-Specifies the template source. This can be an _S3_ url, an _http(s)_ or a explicit or relative filepath. Note that multiple stacks can use the same source.
+The _source_ keyword is one of the more powerful functions of Qaz. It supports various methods of retrieving templates and configuration files Further more, these method can be mixed and matched, meaning, you can use all the source methods within a single project or configuration file.
+
+Supported sources:
+
+- HTTP(s)
+- __Lambda__
+- __S3__
+- Local Relative or Explicit file paths
 
 _Example_:
 
 ```yaml
 stacks:
-  vpc:
-    # specified source template
+  vpc1:
+    # specified source via http(s)
     source: http://mytemplate.json
-    cf:
-      cidr: 10.0.0.0/16
+
+  vpc2:
+    # specified source via s3
+    source: s3://mytemplate.json
+
+  vpc3:
+    # specified source via Lambda -
+    source: lambda:{"your":"json_event"}@function_name
+
+  vpc4:
+    # specified source via filepath
+    source: path/to/template.json
+
 ```
 
 --
