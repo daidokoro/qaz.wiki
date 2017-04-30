@@ -215,15 +215,17 @@ $ qaz deploy vpc -c path/to/my.cnf
 
 Note, if no config file is specified, Qaz will first check the environment variable __QAZ_CONFIG__, if this is undefined, then qaz will default to `config.yml` in the current working directory.
 
-To retrieve a stack using S3 or HTTP(s):
+To retrieve configuration using Lambda, S3 or HTTP(s):
 
 ```bash
 $ qaz deploy vpc -c s3://my.cnf
 
 $ qaz deploy vpc -c https://myspecial-endpoint.com/my.cnf
+
+$ qaz deploy vpc -c lambda:{"your":"event_json"}@function_name
 ```
 
-The `-c & --config` flags have the same functionality accross all commands that require configuration to be specified.
+The `-c & --config` flags have the same functionality across all commands that require configuration to be specified.
 
 --
 
