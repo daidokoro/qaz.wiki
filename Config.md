@@ -41,7 +41,21 @@ Values defined under Global are accessible across all stacks. _This feature was 
 
 --
 
-### Stacks
+### gen_time & deploy_time
+
+The _gen_time & deploy_time_ keywords control the delimiters used within the Template. That is, you are able to set the delimiter used when templating. By default Gen-time parsing will use `{{ }}` or Deploy-Time `<< >>` but these can be overridden if needed.
+
+_Example:_
+
+```yaml
+# Delimiters are specified using ':' to separate left & right
+gen_time: "#{:}"
+deploy_time: "@{:}"
+```
+ 
+--
+
+## Stacks
 
 All stacks are defined under the __stacks__ Keywords. Further to this, there are a keywords used to specify additional functionality for each stack
 
