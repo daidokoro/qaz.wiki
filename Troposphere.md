@@ -1,6 +1,6 @@
-[Troposphere](https://github.com/cloudtools/troposphere) is a Python library for generating Cloudformation templates. Qaz being written in __Go__, does not natively support Python without spawning a sub-process. Rather than creating a local dependencies on Python, Troposphere or any local interpreter/Languages, Qaz can harness AWS Lambda to run those bits of code. This allows the app is itself to not be bogged down by dealing with local python Troposphere scripts.
+[Troposphere](https://github.com/cloudtools/troposphere) is a Python library for generating Cloudformation templates. Qaz being written in __Go__, does not natively support Python without spawning a sub-process. Rather than creating local dependencies on Python, Troposphere or any local interpreter/Languages, Qaz harnesses AWS Lambda to run those bits of code. This allows the app itself to not be bogged down by dealing with local python Troposphere scripts.
 
-This article will look at deploying a stack using Troposphere via AWS. Note that some knowledge of AWS Lambda is required to perform this task.
+This article will look at deploying/generating a stack using Troposphere via AWS Lambda. Note that some knowledge of AWS Lambda is required to perform this task.
 
 You can read up on AWS Lambda [Here](http://docs.aws.amazon.com/lambda/latest/dg/welcome.html).
 
