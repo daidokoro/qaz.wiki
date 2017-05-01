@@ -29,13 +29,13 @@ Qaz utilises special keywords for defining additional functionality.
 
 --
 
-__region__:
+### region
 
 Defines the Region to deploy stacks
 
 --
 
-__global__:
+### global
 
 Values defined under Global are accessible across all stacks. _This feature was added for uniformity rather than necessity. Qaz uses a single config file, all values defined under any stack are accessible to all._
 
@@ -60,7 +60,7 @@ stacks:
 
 --
 
-__source__:
+### source
 
 The _source_ keyword is one of the more powerful functions of Qaz. It supports various methods of retrieving templates and configuration files Further more, these method can be mixed and matched, meaning, you can use all the source methods within a single project or configuration file.
 
@@ -95,7 +95,7 @@ stacks:
 
 --
 
-__profile__:
+### profile
 
 Allows a particular AWS CLI Config profile to be selected for each stack, that is, each stack can be deployed using different credentials, this allows for simultanious cross-account or cross-region deployments.
 
@@ -140,7 +140,7 @@ Read more on AWS Config & Credential files [here](http://docs.aws.amazon.com/cli
 
 --
 
-__parameters__:
+### parameters
 
 Stack parameters to pass when deploying can be listed under this keyword. Read more on AWS Cloudformation Stack Parameters [See Here](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html)
 
@@ -153,7 +153,7 @@ stackname:
 
 --
 
-__depends_on__:
+### depends_on
 
 Use this keyword to define a dependency chain by listing stack dependencies. With this keyword, you can explicitly say one stack relies on another or several others.
 
@@ -167,7 +167,7 @@ elb-stack:
 
 --
 
-__policy__:
+### policy
 
 The _policy_ keyword is used to set the stack update policy when deploying a stack. If this value is empty or not set, then the stack is created without an update policy.
 
@@ -181,7 +181,7 @@ stacks:
 
 --
 
-__cf__:
+### cf
 
 All Cloudformation values are defined under this keyword. There is no limitation on how values should be structured as long as they adhere to YAML syntax.
 
