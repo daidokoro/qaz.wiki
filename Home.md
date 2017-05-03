@@ -2,7 +2,7 @@
 
 Qaz is a highly flexible, un-opinionated, _cloud native_ CLI tool for managing Cloudformation Stacks in AWS.
 
-### Table of contents
+### Content
 
 - [Home](https://github.com/daidokoro/qaz/wiki)
 - [Installation](https://github.com/daidokoro/qaz/wiki/Install)
