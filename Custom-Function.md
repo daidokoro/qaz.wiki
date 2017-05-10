@@ -6,7 +6,7 @@ Qaz has two levels of custom template functions, these are __Gen-Time__ function
 
 --
 
-__Gen-Time Template Functions__
+## Gen-Time Template Functions
 
 Gen-Time functions are functions that are executed when a template is being generated. These are handy for reading files into a template or making API calls to fetch values.
 
@@ -94,7 +94,7 @@ __Gen-Time functions in Action__
 
 --
 
-__Deploy-Time Template Functions__
+## Deploy-Time Template Functions
 
 Deploy-Time functions are run just before the template is pushed to AWS Cloudformation. These are handy for:
 - Fetching values from dependency stacks
