@@ -56,3 +56,6 @@ Given the above, Qaz will switchrole to _arn:aws:iam::9999999999:role/role-a_ an
 
 - If you have some roles but don't want to put them in AWS Config/credentials files, you can specify the roles in your Qaz configuration file. Then when calling that config, you specify the source profile for the roles.
 _For example_, given the Qaz role configuration above, if the source profile to switch to those roles on my local machine was __lab__, I would call that configuration using `qaz deploy stack --profile=lab`
+
+
+__Note__: It is not recommended having both role and profile specified for a single stack and may result in access failures.
