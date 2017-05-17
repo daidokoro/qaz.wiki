@@ -218,6 +218,7 @@ Qaz uses the `-c or --config` flags to specify config. Any of the following can 
 
 - http(s) endpoint
 - s3 endpoint
+- AWS Lambda
 - explicit or relative paths
 
 _Examples_:
