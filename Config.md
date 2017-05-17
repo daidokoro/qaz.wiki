@@ -21,7 +21,7 @@ stacks:
 
 ```
 
-Note: Config files do not need to be named `config.yml` Qaz will look for this filename by default if no config is specified. When config is named differently, you can specify the config file using the `-c --config` flags.
+Note: Config files do not need to be named `config.yml` Qaz will look for this filename by default if no config is specified. When config is named differently, you can specify the config file using the `-c --config` flags. _More on this below..._
 
 ## Keywords:
 
@@ -69,6 +69,7 @@ stacks:
     depends_on:
     paramters:
     policy:
+    role:
     cf:
 ```
 
