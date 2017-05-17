@@ -1,7 +1,7 @@
 Qaz has _two_ very important _stack keywords_ necessary for Cross-Account or Cross-Region deployments, these are __role__ and __profile__. It can be tricky knowing when to use which and also if it's safe to mix the two in one configuration file. This article will look at these two in depth.
 
 
-## profile
+## Profiles
 
 The _profile_ keyword allows you to select a particular profile as defined in your AWS Config or Credentials file. The profile can be passed in using the `-p or --profile` flags or set per stack within config, the later being utilised when doing Multi-Account/Region deployments.
 
