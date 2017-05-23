@@ -32,7 +32,7 @@ While this mechanism would function just fine on an EC2, it's hardly ideal to co
 
 ## Roles
 
-An IAM role is similar to a user, in that it is an AWS identity with permission policies that determine what the identity can and cannot do in AWS. However, instead of being uniquely associated with one person, a role is intended to be assumable by anyone who needs it. More on AWS Roles [here](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
+An IAM role is similar to a user, in that it is an AWS identity with permission policies that determine what the identity can and cannot do in AWS. However, instead of being uniquely associated with one person, a role is intended to be assumable by anyone or anything that is explicitly allowed. More on AWS Roles [here](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
 
 In the same way profiles can be specified per stack, roles can also be specified. To do this, you will need to have your RoleARN.
 
