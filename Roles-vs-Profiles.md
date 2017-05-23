@@ -27,7 +27,7 @@ stacks:
 
 For the above, _stackA_ would be deployed using the credentials set for _my-profile-a_ while stackB would use those set for _my-profile-b_. This would effectively deploy both stacks simultaneously on potentially different accounts.
 
-While this mechanism would function just fine on an EC2, it's hardly ideal to configure credentials on an Instance. That's where Role come in.
+While this mechanism would function just fine on an EC2, it's hardly ideal to configure credentials on an Instance. That's where Roles come in.
 
 
 ## Roles
