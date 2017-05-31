@@ -18,7 +18,7 @@ Click [Here](https://github.com/cfn-deployable/simplevpc) for a sample repo.
 
 When using _git-deply_ templates must be specified in the config source. For example:
 
-```
+```yaml
 
 # AWS Region
 region: eu-west-1
