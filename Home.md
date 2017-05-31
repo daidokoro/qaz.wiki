@@ -11,3 +11,4 @@ Qaz is a highly flexible, un-opinionated, _cloud native_ CLI tool for managing C
 - [Custom Template Functions](https://github.com/daidokoro/qaz/wiki/Custom-Function)
 - [Templating with Qaz](https://github.com/daidokoro/qaz/wiki/Templates)
 - [Troposphere via Lambda](https://github.com/daidokoro/qaz/wiki/Troposphere)
+- [Deploy using Git](https://github.com/daidokoro/qaz/wiki/Deploy-Using-Git)
