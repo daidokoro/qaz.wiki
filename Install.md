@@ -12,7 +12,7 @@ Or, you may need _sudo_:
 
 ## Windows Support
 
-_With the advent of Bash support on Window 10 device, I've opted not to directly support builds for Windows directly. Qaz may still run on Windows if compiled from source, however, no coding considerations will be made for Windows._
---
+_With the advent of Bash support on Window 10 devices, I've opted not to support builds for Windows directly going forward. Qaz may still run on Windows if compiled from source, however, no coding considerations will be made for Windows._
+
 
 See [Here](https://github.com/daidokoro/qaz/releases) for source and binaries
