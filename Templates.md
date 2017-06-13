@@ -53,7 +53,7 @@ Resources:
 
 ```
 
-The template values wrapped by {{  }} where swapped for their respective values defined in config. Note that `{{ .stack }}` will always resolve to the name of the stack calling the template, this allows Qaz to use the same template for multiple stacks and generate dynamic content based on the stack calling the template.
+The template values wrapped by {{  }} were swapped for their respective values defined in config. Note that `{{ .stack }}` will always resolve to the name of the stack calling the template, this allows Qaz to use the same template for multiple stacks and generate dynamic content based on the stack calling the template.
 
 
 ### If-Statements
