@@ -200,7 +200,7 @@ stacks:
 
 ### cf
 
-All Cloudformation values are defined under this keyword. There is no limitation on how values should be structured as long as they adhere to YAML syntax.
+All Cloudformation values are defined under this keyword. There is no limitation on how values should be structured as long as they adhere to YAML, JSON or HCL syntax.
 
 _Example:_
 ```yaml
