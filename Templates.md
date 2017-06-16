@@ -155,7 +155,7 @@ Resources:
 
 ```
 
-__Important:__ The value, `{{ $.name }}` is the same as `{{ .name }}`. Due to how scoping works with Go's template library, Config values need to referenced in this way when looping.
+__Important:__ The value, `{{ $.name }}` is the same as `{{ .name }}`. Due to how scoping works with Go's template library, Config values need to be referenced in this way when looping.
 
 `{{ range $index, $cidr := .vpc.cidrs  }}` is a loop over the .vpv.cidrs yaml list.
 
