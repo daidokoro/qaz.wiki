@@ -220,7 +220,7 @@ stacks:
 
 ### timeout
 
-Sometime it may be necessary to set a hard timeout for a stack deploy/creation, the _timeout_ keyword will do the trick. All stack deployments that exceed the specified timeout will be marked as failed. Note that timeouts are specified in minutes.
+Sometimes it may be necessary to set a hard timeout for a stack deploy/creation, the _timeout_ keyword will do the trick. All stack deployments that exceed the specified timeout will be marked as failed. Note that timeouts are specified in minutes.
 
 ```yaml
 stacks:
