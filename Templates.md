@@ -30,7 +30,7 @@ _template.yml_
 ```yaml
 
 Resources:
-  {{ .stack }}:
+  {{ .name }}:
     Type: "AWS::EC2::VPC"
     Properties:
       CidrBlock: {{ .vpc.cidr }}
@@ -53,7 +53,7 @@ Resources:
 
 ```
 
-The template values wrapped by {{  }} were swapped for their respective values defined in config. Note that `{{ .stack }}` will always resolve to the name of the stack calling the template, this allows Qaz to use the same template for multiple stacks and generate dynamic content based on the stack calling the template.
+The template values wrapped by {{  }} were swapped for their respective values defined in config. Note that `{{ .name }}` will always resolve to the name of the stack calling the template, this allows Qaz to use the same template for multiple stacks and generate dynamic content based on the stack calling the template.
 
 
 ### If-Statements
@@ -79,10 +79,10 @@ _template.yml_
 ```yaml
 
 Resources:
-  {{ .stack }}:
+  {{ .name }}:
     Type: "AWS::EC2::VPC"
     Properties:
-    {{ if eq .stack "oneVPC" }}
+    {{ if eq .name "oneVPC" }}
       CidrBlock: {{ .oneVPC.cidr }}
     {{ else }}
       CidrBlock: {{ .twoVPC.cidr }}
@@ -90,7 +90,7 @@ Resources:
 
 ```
 
-`{{ if eq .stack "oneVPC" }}` _simply says: if stack name equals __oneVPC__.
+`{{ if eq .name "oneVPC" }}` _simply says: if stack name equals __oneVPC__.
 
 
 _Outputs_:
@@ -145,12 +145,9 @@ stacks:
 _template.yml_
 
 ```yaml
-
-{{- $stack := .stack -}}
-
 Resources:
 {{ range $index, $cidr := .vpc.cidrs }}
-  {{ $stack }}00{{ $index }}:
+  {{ $.name }}00{{ $index }}:
     Type: "AWS::EC2::VPC"
     Properties:
       CidrBlock: {{ $cidr }}
@@ -158,7 +155,7 @@ Resources:
 
 ```
 
-__Important:__ There are few things happening in this template that should be clarified. The first line, `{{ $stack := .stack }}` is a variable assignment; and is done so that the value can be accessed later in the loop. Due to how scoping works with Go's template library, Config values cannot be reach directly while looping, they have to be specified as a template variable.
+__Important:__ There are few things happening in this template that should be clarified. The value, `{{ $.name }}` is the same as `{{ .name }}`. Due to how scoping works with Go's template library, Config values need to referenced in this way when looping.
 
 `{{ range $index, $cidr := .vpc.cidrs  }}` is a loop over the .vpv.cidrs yaml list.
 
