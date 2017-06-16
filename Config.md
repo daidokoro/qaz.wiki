@@ -72,6 +72,8 @@ stacks:
     paramters:
     policy:
     role:
+    timeout:
+    tags:
     cf:
 ```
 
@@ -197,6 +199,35 @@ stacks:
 ```
 
 --
+
+### tags
+
+The _tags_ keyword is used to specify stack tags. These are tags that are applied to all resources created within a stack. Note that there is a __hard limit of 10 stack tags per stack__.
+
+_Example:_
+```yaml
+stacks:
+  vpc:
+    tags:
+      - justify: reasons
+      - data: node
+      - name: maybe
+
+    source: vpc.yaml
+    cf:
+      cidr: 10.20.10.0/16
+```
+
+### timeout
+
+Sometime it may be necessary to set a hard timeout for a stack deploy/creation, the _timeout_ keyword will do the trick. All stack deployments that exceed the specified timeout will be marked as failed. Note that timeouts are specified in minutes.
+
+```yaml
+stacks:
+  vpc:
+    timeout: 1
+    source: vpc.yaml
+```
 
 ### cf
 
