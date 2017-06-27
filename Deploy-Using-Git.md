@@ -18,7 +18,7 @@ Click [Here](https://github.com/cfn-deployable/simplevpc) for a sample repo.
 
 When using _git-deply_ templates must be specified in the config source. For example:
 
-```
+```yaml
 
 # AWS Region
 region: eu-west-1
@@ -66,7 +66,7 @@ Flags:
       --disable-rollback   Set Stack to rollback on deployment failures
   -h, --help               help for git-deploy
       --password string    git password
-      --ssh-rsa string     path to git SSH id_rsa (default "/Users/shaunremekie/.ssh/id_rsa")
+      --ssh-rsa string     path to git SSH id_rsa (default "/Users/<username>/.ssh/id_rsa")
   -u, --user string        git username
 
 Global Flags:

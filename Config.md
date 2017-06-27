@@ -1,6 +1,6 @@
 Qaz uses a main _config.yml_ file as its source-of-truth. The file tells it what stacks it controls and the values to pass to those stacks.
 
-All configuration examples on this page are written using _YAML_ syntax, however, Qaz also supports configuration files written in _JSON_.
+All configuration examples on this page are written using _YAML_ syntax, however, Qaz also supports configuration files written in _JSON_ & _HCL_.
 
 Below we have a basic Qaz config.
 
@@ -72,6 +72,8 @@ stacks:
     paramters:
     policy:
     role:
+    timeout:
+    tags:
     cf:
 ```
 
@@ -198,9 +200,38 @@ stacks:
 
 --
 
+### tags
+
+The _tags_ keyword is used to specify stack tags. These are tags that are applied to all resources created within a stack. Note that there is a __hard limit of 10 stack tags per stack__.
+
+_Example:_
+```yaml
+stacks:
+  vpc:
+    tags:
+      - justify: reasons
+      - data: node
+      - name: maybe
+
+    source: vpc.yaml
+    cf:
+      cidr: 10.20.10.0/16
+```
+
+### timeout
+
+Sometimes it may be necessary to set a hard timeout for a stack deploy/creation, the _timeout_ keyword will do the trick. All stack deployments that exceed the specified timeout will be marked as failed. Note that timeouts are specified in minutes.
+
+```yaml
+stacks:
+  vpc:
+    timeout: 1
+    source: vpc.yaml
+```
+
 ### cf
 
-All Cloudformation values are defined under this keyword. There is no limitation on how values should be structured as long as they adhere to YAML syntax.
+All Cloudformation values are defined under this keyword. There is no limitation on how values should be structured as long as they adhere to the config syntax being used, i.e YAML, JSON or HCL.
 
 _Example:_
 ```yaml
