@@ -31,13 +31,13 @@ __Use Cases__:
 
 # HCL
 
-[HCL](https://github.com/hashicorp/hcl) stands for Hashicorp Configuration Language, and was created to be a best of both worlds configuration language for their projects.
+[HCL](https://github.com/hashicorp/hcl) stands for Hashicorp Configuration Language and was created to be a best of both worlds configuration language for their projects.
 
 __Advantages__:
 
 - Supports comments
 - Familiar & easy to read syntax (_even at scale_)
-- Easily adapted if you've worked with _Terraform_
+- Easily adapted if you've worked with _HashiCorp_ stuff before
 
 __Disadvantages__:
 
