@@ -1,6 +1,6 @@
 Qaz uses a main _config.yml_ file as its source-of-truth. The file tells it what stacks it controls and the values to pass to those stacks.
 
-All configuration examples on this page are written using _YAML_ syntax, however, Qaz also supports configuration files written in _JSON_.
+All configuration examples on this page are written using _YAML_ syntax, however, Qaz also supports configuration files written in _JSON_ & _HCL_.
 
 Below we have a basic Qaz config.
 
