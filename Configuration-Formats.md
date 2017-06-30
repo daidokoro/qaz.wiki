@@ -4,7 +4,7 @@ Qaz supports configuration files written in the following formats:
 - [HCL](https://github.com/hashicorp/hcl)
 - JSON
 
-Which to format to use is entirely up to the user, however, there a limitations/disadvantages to each format, making echo more suited for a particular deployments.
+Which format to use is entirely up to the user, however, there a limitations/disadvantages to each format, making echo more suited for a particular deployments.
 
 
 # JSON
