@@ -23,7 +23,7 @@ stacks:
 
 ```
 
-Note: Config files do not need to be named `config.yml` Qaz will look for this filename by default if no config is specified. When config is named differently, you can specify the config file using the `-c --config` flags. _More on this below..._
+Note: Config files do not need to be named `config.yml` Qaz will look for this ( _or config.yaml_) filename by default if no config is specified. When config is named differently, you can specify the config file using the `-c --config` flags. _More on this below..._
 
 ## Keywords:
 
@@ -33,13 +33,33 @@ Qaz utilises special keywords for defining additional functionality.
 
 ### region
 
-Defines the Region to deploy stacks
+Defines the Region to deploy stacks. This option can be set globally (outside of stacks) or per-stack.
+
+_Global Example_:
+```yaml
+project: myproject
+region: eu-west-1
+
+stacks:
+  # your stacks here
+```
+
+_Per-Stack Example_:
+```yaml
+stacks:
+  vpc:
+    region: eu-west-1
+
+  dev:
+    region: us-east-1
+```
+_Note_: Stacks per-stack regions override global regions.
 
 --
 
 ### global
 
-Values defined under Global are accessible across all stacks. _This feature was added for uniformity rather than necessity. Qaz uses a single config file, all values defined under any stack are accessible to all._
+Values defined under Global are accessible across all stacks. This feature was added for uniformity sake rather than necessity. Qaz uses a single config file, __all values defined under any stack are accessible to all.__
 
 --
 
@@ -68,6 +88,7 @@ stacks:
   vpc:
     source:
     profile:
+    region:
     depends_on:
     paramters:
     policy:
@@ -81,7 +102,7 @@ stacks:
 
 ### source
 
-The _source_ keyword is one of the more powerful functions of Qaz. It supports various methods of retrieving templates and configuration files Further more, these method can be mixed and matched, meaning, you can use all the source methods within a single project or configuration file.
+The _source_ keyword is one of the more powerful functions of Qaz. It supports various methods of retrieving templates and configuration files Further more, this method can be mixed and matched, meaning, you can use all the source methods within a single project or configuration file.
 
 Supported sources:
 
@@ -116,7 +137,7 @@ stacks:
 
 ### profile
 
-Allows a particular AWS CLI Config profile to be selected for each stack, that is, each stack can be deployed using different credentials, this allows for simultanious cross-account or cross-region deployments.
+Allows a particular AWS CLI Config profile to be selected for each stack, that is, each stack can be deployed using different credentials, this can allow for simultaneous cross-account or cross-region deployments.
 
 _Example_:
 
@@ -228,6 +249,11 @@ stacks:
     timeout: 1
     source: vpc.yaml
 ```
+
+### region
+
+As previously mentioned, region allows you to set the region the stack will be deployed to.
+
 
 ### cf
 
