@@ -12,7 +12,7 @@ Gen-Time functions are functions that are executed when a template is being gene
 
 Here are some of the Gen-Time functions available... more to come:
 
-
+---
 __cat__
 
 A template function for reading values from an external file into a template.
@@ -24,6 +24,7 @@ _Example:_
 
 Returns the value of myfile.txt under the files directory
 
+---
 
 __s3_read__
 
@@ -36,6 +37,7 @@ Example:
 
 Writes the contents of the object to the template
 
+---
 
 __GET__
 
@@ -45,7 +47,7 @@ Example
 
 `{{ "http://localhost" | GET }}` _or_ `{{ GET "http://localhost" }}`
 
-
+---
 
 __invoke__
 
@@ -59,6 +61,7 @@ Example
 
 _Note:_ JSON passed inside a template function needs to be wrapped in back-ticks.
 
+---
 
 __kms_encrypt__
 
@@ -70,6 +73,7 @@ Example
 {{ kms_encrypt kms.keyid "Text to Encrypt!" }}
 ```
 
+---
 
 __kms_decrypt__
 
@@ -85,6 +89,8 @@ _Note_: The encryption functionality does require some understanding of AWS KMS.
 
 [See Here](http://docs.aws.amazon.com/kms/latest/developerguide/crypto-intro.html) for more information on KMS CipherTextBlob and Encryption terminology.
 
+---
+
 __mod__ _@thorstenhuhn_
 
 Gen-Time function for Modulus Division within templates. I.e Returns the remainder of an uneven division. 
@@ -94,6 +100,8 @@ Example:
 ```
 {{ mod 7 3 }} returns --> 1
 ```
+
+---
 
 __seq__ _@thorstenhuhn_
 
@@ -109,13 +117,14 @@ Example:
 {{ end }}
 ```
 
+---
 
 __Gen-Time functions in Action__
 
 [![asciicast](https://asciinema.org/a/9ajsz8rs5tfqs5aie0lzalye1.png)](https://asciinema.org/a/9ajsz8rs5tfqs5aie0lzalye1?speed=2)
 
 
---
+---
 
 ## Deploy-Time Template Functions
 
@@ -128,6 +137,8 @@ Deploy-Time functions are run just before the template is pushed to AWS Cloudfor
 
 Here are some of the Deploy-Time functions available... more to come:
 
+---
+
 __stack_output__
 
 stack_output fetches the output value of a given stack and stores the value in your template. This function uses the stack name as defined in your project configuration
@@ -138,6 +149,8 @@ Example
 
 << stack_output "vpc::vpcid" >>
 ```
+
+---
 
 __stack_output_ext__
 
@@ -153,7 +166,7 @@ Example
 
 __Important!:__ When using Deploy-Time functions the Template delimiters are different: `<< >>` Qaz identifies items wrapped in these as Deploy-Time functions and only executes them just for before deploying to AWS.
 
---
+---
 
 The following are also accessible as Deploy-Time functions:
  - s3_read
@@ -162,12 +175,12 @@ The following are also accessible as Deploy-Time functions:
  - kms_decrypt
  - kms_encrypt
 
+---
 
 __Deploy-Time Functions in action__
 
 [![asciicast](https://asciinema.org/a/0majlnrc679p2pkzuacefw9x5.png)](https://asciinema.org/a/0majlnrc679p2pkzuacefw9x5?speed=2)
 
---
 
 
 __Deploy/Gen-Time Function - Lambda Invoke__
