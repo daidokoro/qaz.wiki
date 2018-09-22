@@ -85,6 +85,29 @@ _Note_: The encryption functionality does require some understanding of AWS KMS.
 
 [See Here](http://docs.aws.amazon.com/kms/latest/developerguide/crypto-intro.html) for more information on KMS CipherTextBlob and Encryption terminology.
 
+__mod__ _@thorstenhuhn_
+
+Gen-Time function for Modulus Division within templates. I.e Returns the remainder of an uneven division. 
+
+Example:
+
+```
+{{ mod 7 3 }} returns --> 1
+```
+
+__seq__ _@thorstenhuhn_
+
+Gen-Time function for sequence iteration. I.e Iteration over a given range.
+
+Example:
+
+```yaml
+{{ range $i, $seq := seq 1 5 }}
+  MyInstance{{ $seq }}:
+    Type: AWS::EC2::Instance
+    ...
+{{ end }}
+```
 
 
 __Gen-Time functions in Action__
