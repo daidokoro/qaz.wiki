@@ -79,7 +79,7 @@ deploy_time: "@{:}"
 
 ## Stacks
 
-All stacks are defined under the __stacks__ Keywords. Further to this, there are a keywords used to specify additional functionality for each stack
+All stacks are defined under the __stacks__ Keyword. Further to this, there are keywords used to specify additional functionality/properties for each stack
 
 _Example:_
 
@@ -90,7 +90,8 @@ stacks:
     profile:
     region:
     depends_on:
-    paramters:
+    parameters:
+    notification-arns:
     policy:
     role:
     timeout:
@@ -254,6 +255,23 @@ stacks:
 
 As previously mentioned, region allows you to set the region the stack will be deployed to.
 
+### notification-arns
+
+This keyword allows users to set SNS ARNs for sending stack notifications.
+
+_Example:_
+
+```yaml
+stacks:
+  vpc:
+    source: <your source>
+
+    # Add your SNS ARNs
+    notification-arns:
+      - arn:aws:sns:eu-west-1:012345678910:uchiha
+    cf:
+      cidr: 10.10.0.0/16
+```
 
 ### cf
 
