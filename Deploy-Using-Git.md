@@ -2,7 +2,7 @@ With the release of _version 0.52-beta_ Qaz now supports deployments directly fr
 
 ### So, What does this mean exactly?
 
-Traditionally, one would write templates, store the them in a Repo, then clone or pull then down from said Repo for each deployment. With the _git-deploy_ command, Qaz will clone the repo into memory, read all the files and deploy to AWS without writing a single file to disk. This works without _git_ being installed locally and is handy for simply deploying _known good_ builds directly from there respective repos to AWS. It also increases re-usability by allowing templates to be shared simply by sharing a Git Repository link.
+Traditionally, one would write templates, store the them in a Repo, then clone or pull them down from said Repo for each deployment. With the _git-deploy_ command, Qaz will clone the repo into memory, read all the files and deploy to AWS without writing a single file to disk. This works without _git_ being installed locally and is handy for simply deploying _known good_ builds directly from there respective repos to AWS. It also increases re-usability by allowing templates to be shared simply by sharing a Git Repository link.
 
 
 ### Configuration
